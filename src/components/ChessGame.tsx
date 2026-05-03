@@ -208,7 +208,6 @@ export default function ChessGame() {
                 boardOrientation={playerColor === 'w' ? 'white' : 'black'}
                 customDarkSquareStyle={{ backgroundColor: '#2a2a35' }}
                 customLightSquareStyle={{ backgroundColor: '#4a4a5a' }}
-                allowDragOffBoard={false} // Fixes the bug of figures floating outside the board
               />
             </div>
           </div>
