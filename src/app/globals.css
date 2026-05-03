@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #0a0a0a;
+  --panel-bg: rgba(15, 15, 15, 0.9);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #ffffff;
+  --text-secondary: #aaaaaa;
+  
+  --neon-green: #adff00;
+  --neon-purple: #b026ff;
+  --neon-blue: #0088ff;
+  --neon-red: #ff2a2a;
+  --neon-orange: #ff8800;
+
+  --font-heading: 'Bangers', cursive;
+  --font-body: 'Inter', sans-serif;
+
+  --grid-color: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme='light'] {
+  --bg-color: #f0f2f0;
+  --panel-bg: rgba(255, 255, 255, 0.92);
+  --panel-border: rgba(0, 0, 0, 0.1);
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  
+  --neon-green: #7acc00;
+  --neon-purple: #8a1fcc;
+  --neon-blue: #006acc;
+  --neon-red: #cc2222;
+  --neon-orange: #cc6d00;
+
+  --grid-color: rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  /* Squared black grid background */
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: 2px;
+  font-weight: normal;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up { animation: fadeInUp 0.8s ease-out forwards; }
+.delay-1 { animation-delay: 0.2s; opacity: 0; }
+.delay-2 { animation-delay: 0.4s; opacity: 0; }
+
+/* Glass Panels */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+.card-green { border-top: 3px solid var(--neon-green); }
+.card-green:hover { box-shadow: 0 15px 40px rgba(173, 255, 0, 0.1); }
+.card-blue { border-top: 3px solid var(--neon-blue); }
+.card-blue:hover { box-shadow: 0 15px 40px rgba(0, 136, 255, 0.1); }
+.card-purple { border-top: 3px solid var(--neon-purple); }
+.card-purple:hover { box-shadow: 0 15px 40px rgba(176, 38, 255, 0.1); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 32px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--neon-green);
+  color: #000;
+  box-shadow: 0 4px 15px rgba(173, 255, 0, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(173, 255, 0, 0.5);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--panel-border);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover {
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+}
+
+/* Layout */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+/* Header / Navigation */
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--panel-border);
+  margin-bottom: 2rem;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-sub {
+  color: var(--neon-green);
+  font-size: 38px;
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+  padding: 8px 16px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: var(--neon-green);
+  background: rgba(173, 255, 0, 0.08);
+}
+
+.nav-link-active {
+  color: var(--neon-green);
+  background: rgba(173, 255, 0, 0.1);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  color: var(--text-primary);
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  border-color: var(--neon-green);
+}
+
+/* Turtle Portraits */
+.turtle-portrait {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.turtle-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transform: scale(1.35);
+  transform-origin: center 30%;
+}
+
+.glow-purple:hover { box-shadow: 0 0 25px var(--neon-purple); border-color: var(--neon-purple); }
+.glow-blue:hover { box-shadow: 0 0 25px var(--neon-blue); border-color: var(--neon-blue); }
+.glow-red:hover { box-shadow: 0 0 25px var(--neon-red); border-color: var(--neon-red); }
+.glow-orange:hover { box-shadow: 0 0 25px var(--neon-orange); border-color: var(--neon-orange); }
+
+/* =============================================
+   RESPONSIVE MEDIA QUERIES
+   ============================================= */
+
+/* Large tablets / small desktops */
+@media (max-width: 992px) {
+  .hero-title { font-size: 3rem !important; }
+
+  .container { padding: 0 1.2rem; }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .header-bar {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    padding: 1rem 0;
+  }
+  .header-right {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .hero-title { font-size: 2.5rem !important; }
+
+  .turtle-cross-container {
+    transform: scale(0.8);
+    margin-top: -10px;
+    margin-bottom: -10px;
+  }
+
+  /* Leaderboard: horizontal scroll on small screens */
+  table { font-size: 0.85rem; }
+  table th, table td { padding: 0.75rem 0.6rem !important; }
+
+  /* Pro Dojo: stack pricing cards */
+  .glass-panel { overflow: visible; }
+}
+
+/* Phones */
+@media (max-width: 480px) {
+  .container { padding: 0 1rem; }
+
+  .nav-link { font-size: 11px; padding: 6px 10px; }
+  .logo { font-size: 22px; }
+  .logo-sub { font-size: 30px; }
+
+  .hero-title { font-size: 2rem !important; text-align: center; }
+
+  .hero-left {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .turtle-cross-container {
+    transform: scale(0.6);
+    margin-top: -40px;
+    margin-bottom: -40px;
+  }
+
+  .turtle-portrait {
+    width: 75px;
+    height: 75px;
+  }
+
+  /* Leaderboard: smaller text, tighter padding */
+  table { font-size: 0.75rem; }
+  table th, table td { padding: 0.5rem 0.4rem !important; }
+
+  /* Pro: full-width cards, reduce padding */
+  .btn { padding: 10px 24px; font-size: 13px; }
+
+  h1 { font-size: 1.8rem !important; }
+  h2 { font-size: 1.3rem !important; }
+}
+
+/* Very small phones (iPhone SE, etc.) */
+@media (max-width: 360px) {
+  .nav-link { font-size: 10px; padding: 5px 8px; }
+  .logo { font-size: 20px; }
+  .logo-sub { font-size: 26px; }
+  .hero-title { font-size: 1.6rem !important; }
+
+  .turtle-cross-container {
+    transform: scale(0.5);
+    margin-top: -60px;
+    margin-bottom: -60px;
+  }
+
+  .turtle-portrait {
+    width: 65px;
+    height: 65px;
+  }
+}

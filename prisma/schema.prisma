@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  rating    Int      @default(1200)
+  createdAt DateTime @default(now())
+  gamesAsWhite Game[] @relation("WhitePlayer")
+  gamesAsBlack Game[] @relation("BlackPlayer")
+}
+
+model Game {
+  id          String   @id @default(uuid())
+  whiteId     String?
+  blackId     String?
+  whitePlayer User?    @relation("WhitePlayer", fields: [whiteId], references: [id])
+  blackPlayer User?    @relation("BlackPlayer", fields: [blackId], references: [id])
+  pgn         String
+  result      String
+  createdAt   DateTime @default(now())
+}
